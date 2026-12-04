@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Acceso al Sistema</title>
+    <!-- Carga de Tailwind CSS para un diseño moderno, limpio y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter desde Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 min-h-screen flex items-center justify-center p-4 font-sans text-slate-800 antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- Contenedor Principal de la Tarjeta de Login -->
+    <main class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/20 p-6 sm:p-8 transition-all duration-300">
+        
+        <!-- Encabezado del Formulario -->
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-500/30 mb-4">
+                <!-- Icono de Candado / Seguridad -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">Bienvenido de nuevo</h1>
+            <p class="text-slate-500 text-sm mt-2">Ingresa tus credenciales para acceder a tu cuenta</p>
+        </div>
+
+        <!-- Formulario de Inicio de Sesión -->
+        <form id="loginForm" novalidate class="space-y-5">
+            
+            <!-- Campo: Usuario o Correo Electrónico -->
+            <div>
+                <label for="username" class="block text-sm font-medium text-slate-700 mb-1.5">Usuario o Correo Electrónico</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                        </svg>
+                    </div>
+                    <input 
+                        type="text" 
+                        id="username" 
+                        name="username" 
+                        placeholder="ejemplo@correo.com" 
+                        autocomplete="username"
+                        class="w-full pl-11 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-sm sm:text-base"
+                    >
+                </div>
+                <!-- Mensaje de error para el usuario -->
+                <p id="usernameError" class="hidden text-xs text-rose-600 font-medium mt-1.5 flex items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Por favor, ingresa tu usuario o correo electrónico.</span>
+                </p>
+            </div>
+
+            <!-- Campo: Contraseña -->
+            <div>
+                <div class="flex items-center justify-between mb-1.5">
+                    <label for="password" class="block text-sm font-medium text-slate-700">Contraseña</label>
+                    <a href="#" id="forgotPasswordLink" class="text-xs font-medium text-indigo-600 hover:text-indigo-500 transition-colors">¿Olvidaste tu contraseña?</a>
+                </div>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+                        </svg>
+                    </div>
+                    <input 
+                        type="password" 
+                        id="password" 
+                        name="password" 
+                        placeholder="••••••••" 
+                        autocomplete="current-password"
+                        class="w-full pl-11 pr-11 py-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all text-sm sm:text-base"
+                    >
+                    <!-- Botón para mostrar/ocultar contraseña -->
+                    <button 
+                        type="button" 
+                        id="togglePassword" 
+                        aria-label="Mostrar u ocultar contraseña"
+                        class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600 focus:outline-none transition-colors"
+                    >
+                        <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                        <svg id="eyeOffIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+                        </svg>
+                    </button>
+                </div>
+                <!-- Mensaje de error para la contraseña -->
+                <p id="passwordError" class="hidden text-xs text-rose-600 font-medium mt-1.5 flex items-center gap-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 shrink-0" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                    </svg>
+                    <span id="passwordErrorText">La contraseña debe tener al menos 4 caracteres.</span>
+                </p>
+            </div>
+
+            <!-- Recordar sesión -->
+            <div class="flex items-center">
+                <input 
+                    id="rememberMe" 
+                    type="checkbox" 
+                    class="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-slate-300 rounded cursor-pointer"
+                >
+                <label for="rememberMe" class="ml-2 block text-sm text-slate-600 cursor-pointer select-none">
+                    Mantener sesión iniciada
+                </label>
+            </div>
+
+            <!-- Botón Principal: Ingresar -->
+            <button 
+                type="submit" 
+                id="submitBtn"
+                class="w-full py-3.5 px-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold rounded-xl shadow-lg shadow-indigo-600/30 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer"
+            >
+                <span>Ingresar</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+            </button>
+        </form>
+
+        <!-- Pie de tarjeta -->
+        <p class="text-center text-xs text-slate-400 mt-8">
+            Acceso protegido &bull; Sistema de Autenticación
+        </p>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VENTANA EMERGENTE (POPUP / MODAL) DE BIENVENIDA / ESTADO DE LOGIN      -->
+    <!-- ===================================================================== -->
+    <div 
+        id="loginModal" 
+        role="dialog" 
+        aria-modal="true" 
+        aria-labelledby="modalTitle"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm opacity-0 transition-opacity duration-300"
+    >
+        <!-- Contenedor del Popup -->
+        <div 
+            id="modalContent"
+            class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 sm:p-8 text-center relative transform scale-95 transition-transform duration-300 border border-slate-100"
+        >
+            <!-- Botón de cierre (X) en la esquina superior derecha -->
+            <button 
+                type="button" 
+                id="closeModalX" 
+                aria-label="Cerrar ventana emergente"
+                class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 hover:bg-slate-100 p-2 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <!-- Icono Animado de Éxito / Estado -->
+            <div id="modalIconContainer" class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-emerald-100 text-emerald-600 mb-5 shadow-inner">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+
+            <!-- Título del Popup -->
+            <h2 id="modalTitle" class="text-xl sm:text-2xl font-bold text-slate-900 mb-2">
+                ¡Inicio de Sesión Exitoso!
+            </h2>
+
+            <!-- Mensaje Dinámico con el nombre de usuario -->
+            <p id="modalMessage" class="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
+                Bienvenido de nuevo, <span id="displayUsername" class="font-semibold text-indigo-600">Usuario</span>. Tu sesión se ha iniciado correctamente.
+            </p>
+
+            <!-- Detalles adicionales de sesión -->
+            <div id="sessionDetails" class="bg-slate-50 rounded-xl p-3.5 mb-6 text-left border border-slate-200/75 text-xs text-slate-500 space-y-1.5">
+                <div class="flex justify-between">
+                    <span class="font-medium text-slate-700">Estado:</span>
+                    <span class="inline-flex items-center gap-1.5 text-emerald-600 font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Conectado
+                    </span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="font-medium text-slate-700">Hora de acceso:</span>
+                    <span id="loginTimestamp">--:--</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="font-medium text-slate-700">Recordar sesión:</span>
+                    <span id="rememberStatus">No</span>
+                </div>
+            </div>
+
+            <!-- Botón Principal para Cerrar el Popup -->
+            <button 
+                type="button" 
+                id="closeModalBtn"
+                class="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 active:bg-slate-950 text-white font-semibold rounded-xl shadow-md transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-900 cursor-pointer"
+            >
+                Cerrar y Continuar
+            </button>
+        </div>
+    </div>
+
+    <!-- Lógica JavaScript Autocontenida -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Referencias a elementos del DOM
+            const loginForm = document.getElementById('loginForm');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const rememberMeCheckbox = document.getElementById('rememberMe');
+            
+            const usernameError = document.getElementById('usernameError');
+            const passwordError = document.getElementById('passwordError');
+            const passwordErrorText = document.getElementById('passwordErrorText');
+            
+            const togglePasswordBtn = document.getElementById('togglePassword');
+            const eyeIcon = document.getElementById('eyeIcon');
+            const eyeOffIcon = document.getElementById('eyeOffIcon');
+            const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+
+            // Referencias al Modal / Popup
+            const loginModal = document.getElementById('loginModal');
+            const modalContent = document.getElementById('modalContent');
+            const modalIconContainer = document.getElementById('modalIconContainer');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalMessage = document.getElementById('modalMessage');
+            const sessionDetails = document.getElementById('sessionDetails');
+            const loginTimestamp = document.getElementById('loginTimestamp');
+            const rememberStatus = document.getElementById('rememberStatus');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const closeModalX = document.getElementById('closeModalX');
+
+            // 1. Funcionalidad para mostrar u ocultar la contraseña
+            togglePasswordBtn.addEventListener('click', () => {
+                const isPassword = passwordInput.getAttribute('type') === 'password';
+                passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+                eyeIcon.classList.toggle('hidden', isPassword);
+                eyeOffIcon.classList.toggle('hidden', !isPassword);
+            });
+
+            // 2. Limpiar estados de error en tiempo real mientras el usuario escribe
+            usernameInput.addEventListener('input', () => {
+                if (usernameInput.value.trim() !== '') {
+                    setFieldValid(usernameInput, usernameError);
+                }
+            });
+
+            passwordInput.addEventListener('input', () => {
+                if (passwordInput.value.trim().length >= 4) {
+                    setFieldValid(passwordInput, passwordError);
+                }
+            });
+
+            // Funciones auxiliares de validación visual
+            function setFieldError(inputEl, errorEl) {
+                inputEl.classList.remove('border-slate-300', 'focus:ring-indigo-500', 'focus:border-indigo-500');
+                inputEl.classList.add('border-rose-500', 'focus:ring-rose-500', 'focus:border-rose-500', 'bg-rose-50/40');
+                errorEl.classList.remove('hidden');
+            }
+
+            function setFieldValid(inputEl, errorEl) {
+                inputEl.classList.remove('border-rose-500', 'focus:ring-rose-500', 'focus:border-rose-500', 'bg-rose-50/40');
+                inputEl.classList.add('border-slate-300', 'focus:ring-indigo-500', 'focus:border-indigo-500');
+                errorEl.classList.add('hidden');
+            }
+
+            // 3. Validación y Envío del Formulario
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const usernameValue = usernameInput.value.trim();
+                const passwordValue = passwordInput.value;
+                let isValid = true;
+
+                // Validar campo de usuario/correo
+                if (!usernameValue) {
+                    setFieldError(usernameInput, usernameError);
+                    isValid = false;
+                } else {
+                    setFieldValid(usernameInput, usernameError);
+                }
+
+                // Validar campo de contraseña
+                if (!passwordValue) {
+                    passwordErrorText.textContent = 'Por favor, ingresa tu contraseña.';
+                    setFieldError(passwordInput, passwordError);
+                    isValid = false;
+                } else if (passwordValue.length < 4) {
+                    passwordErrorText.textContent = 'La contraseña debe tener al menos 4 caracteres.';
+                    setFieldError(passwordInput, passwordError);
+                    isValid = false;
+                } else {
+                    setFieldValid(passwordInput, passwordError);
+                }
+
+                // Si ambos campos son válidos, abrir el popup de bienvenida
+                if (isValid) {
+                    openSuccessModal(usernameValue, rememberMeCheckbox.checked);
+                } else {
+                    // Enfocar el primer campo con error
+                    if (!usernameValue) {
+                        usernameInput.focus();
+                    } else {
+                        passwordInput.focus();
+                    }
+                }
+            });
+
+            // 4. Opción informativa en "¿Olvidaste tu contraseña?" usando el mismo modal estilizado
+            forgotPasswordLink.addEventListener('click', (e) => {
+                e.preventDefault();
+                openInfoModal(
+                    'Recuperación de Contraseña',
+                    'Si olvidaste tus credenciales, contacta al administrador del sistema o verifica tu bandeja de entrada para restablecer tu clave.'
+                );
+            });
+
+            // 5. Funciones para abrir y cerrar el Popup (Modal)
+            function openSuccessModal(username, remember) {
+                // Configurar apariencia de éxito
+                modalIconContainer.className = 'mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-emerald-100 text-emerald-600 mb-5 shadow-inner';
+                modalIconContainer.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                `;
+
+                modalTitle.textContent = '¡Bienvenido al Sistema!';
+                
+                // Sanitizar el texto del usuario antes de mostrarlo para evitar inyección HTML
+                modalMessage.innerHTML = '';
+                modalMessage.appendChild(document.createTextNode('Hola, '));
+                const userSpan = document.createElement('span');
+                userSpan.className = 'font-semibold text-indigo-600 break-all';
+                userSpan.textContent = username;
+                modalMessage.appendChild(userSpan);
+                modalMessage.appendChild(document.createTextNode('. Has iniciado sesión correctamente.'));
+
+                // Mostrar detalles de la sesión
+                sessionDetails.classList.remove('hidden');
+                const now = new Date();
+                loginTimestamp.textContent = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                rememberStatus.textContent = remember ? 'Activado' : 'No';
+                closeModalBtn.textContent = 'Cerrar y Continuar';
+
+                showModal();
+            }
+
+            function openInfoModal(title, message) {
+                // Configurar apariencia informativa
+                modalIconContainer.className = 'mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 text-indigo-600 mb-5 shadow-inner';
+                modalIconContainer.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-9 w-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                `;
+
+                modalTitle.textContent = title;
+                modalMessage.textContent = message;
+                sessionDetails.classList.add('hidden');
+                closeModalBtn.textContent = 'Entendido';
+
+                showModal();
+            }
+
+            function showModal() {
+                loginModal.classList.remove('hidden');
+                loginModal.classList.add('flex');
+                
+                // Pequeño retraso para activar la transición CSS de opacidad y escala
+                requestAnimationFrame(() => {
+                    loginModal.classList.remove('opacity-0');
+                    modalContent.classList.remove('scale-95');
+                    modalContent.classList.add('scale-100');
+                });
+
+                // Enfocar botón de cierre para accesibilidad
+                closeModalBtn.focus();
+            }
+
+            function closeModal() {
+                loginModal.classList.add('opacity-0');
+                modalContent.classList.remove('scale-100');
+                modalContent.classList.add('scale-95');
+
+                setTimeout(() => {
+                    loginModal.classList.add('hidden');
+                    loginModal.classList.remove('flex');
+                }, 300);
+            }
+
+            // Eventos para cerrar el popup (botones, clic fuera del modal y tecla Escape)
+            closeModalBtn.addEventListener('click', closeModal);
+            closeModalX.addEventListener('click', closeModal);
+
+            loginModal.addEventListener('click', (e) => {
+                if (e.target === loginModal) {
+                    closeModal();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !loginModal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
